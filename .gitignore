@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-server
+tsconfig.tsbuildinfo
+.env
+__pycache__
+*.pyc

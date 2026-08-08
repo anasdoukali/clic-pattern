@@ -1,0 +1,41 @@
+{
+  "name": "clic-pattern-vite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api:install": "python3 -m venv blank_pdf_api/.venv && blank_pdf_api/.venv/bin/pip install -r blank_pdf_api/requirements.txt",
+    "api:dev": "cd blank_pdf_api && .venv/bin/uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "dev": "vite --host 0.0.0.0",
+    "server:dev": "tsx src/server/index.ts",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "esbuild src/server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.js",
+    "start": "node dist-server/index.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "pg": "8.20.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "drizzle-kit": "0.31.10",
+    "esbuild": "0.27.2",
+    "eslint": "9.39.4",
+    "postcss": "8.5.8",
+    "tailwindcss": "4.1.17",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.2"
+  }
+}
